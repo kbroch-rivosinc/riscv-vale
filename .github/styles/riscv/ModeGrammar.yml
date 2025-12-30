@@ -1,0 +1,14 @@
+extends: substitution
+message: "Check hyphenation: '%s'"
+level: error
+ignorecase: true
+token: text
+action:
+  name: replace
+swap:
+  # mode used as adjective noun (no hyphen)
+  '\b(H|M|S|hypervisor|machine|supervisor)-mode\s+(\can|to|that|raise|is|are|will|if|via|when|usually|only|has)\b': '$1 mode $2'
+
+  # mode used as complex adjective (hyphen)
+  '\b(H|M|S|hypervisor|machine|supervisor)\s+mode\s+(software|timer|environment|code|CSR|instruction|guest)\b': '$1-mode $2'
+  
